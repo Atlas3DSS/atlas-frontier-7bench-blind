@@ -1,0 +1,143 @@
+{
+  "schema_version": "atlas-frontier-7bench-prereg/v1",
+  "repository": "Atlas3DSS/atlas-frontier-7bench-blind",
+  "created_utc": "2026-12-19T21:30:00Z",
+  "freeze_gate_local": "2026-12-19 14:00 PST",
+  "status": "PRE_REGISTERED_BEFORE_EXECUTION",
+  "runs_executed": 0,
+  "blind_bits_opened": 0,
+  "retraining_applied": false,
+  "certifies_zero_unknowns": false,
+  "author_not_auditor": true,
+  "no_claude_axiom0_block": true,
+  "arms": [
+    {
+      "id": "ARM_A_MUSE_GLIMMER_1_5_30B",
+      "role": "live_open_weight_external_baseline",
+      "model_repo": "meta-models/Muse-Glimmer-1.5-30B",
+      "atlas_overlay": false,
+      "retraining": false
+    },
+    {
+      "id": "ARM_B_RAW_BASE_TRUNK",
+      "role": "live_unmodified_base_control",
+      "atlas_overlay": false,
+      "retraining": false,
+      "note": "Exact unmodified base weights frozen at 14:00 PST boundary (same trunk as Arm C)."
+    },
+    {
+      "id": "ARM_C_ATLAS_PRE_RETRAIN_FULL_ARCH",
+      "role": "live_treatment_unified_architecture",
+      "atlas_overlay": true,
+      "retraining": false,
+      "components": [
+        "atlas-ingine deterministic serving",
+        "host-enforced Verified Ledger commit-or-keep gating",
+        "Hybrid INGSTAT1 quantized KV + early GDN state beaming",
+        "Structured PVS cold-archive index routing",
+        "blind outer deterministic verifier (author != auditor)"
+      ]
+    }
+  ],
+  "benchmarks": [
+    {
+      "id": "AA-Briefcase-v1.1",
+      "category": "Agents",
+      "upstream_dataset": "ArtificialAnalysis/AA-Briefcase-Lite",
+      "upstream_harness": "ArtificialAnalysis/Stirrup",
+      "scope_class": "OFFICIAL_PUBLIC_SUBSET_OF_CLOSED_AA_ELO",
+      "published_ref": {
+        "muse_glimmer_1_5_xhigh": 1547,
+        "claude_fable_5_max_aa": 1532,
+        "metric": "Elo"
+      },
+      "live_results": null
+    },
+    {
+      "id": "GDP.pdf-AA",
+      "category": "Agents",
+      "upstream_dataset": "sleepyheeler/GDP.pdf",
+      "upstream_harness": "open_pdf_qa_eval",
+      "scope_class": "PUBLIC_HELD_OUT_TEST_SPLIT_NOT_FOR_TRAINING",
+      "published_ref": {
+        "muse_glimmer_1_5_xhigh": 26.8,
+        "claude_fable_5_max_aa": 24,
+        "metric": "pct"
+      },
+      "live_results": null
+    },
+    {
+      "id": "AutomationBench-AA",
+      "category": "Agents",
+      "upstream_dataset": "zapier/AutomationBench",
+      "upstream_harness": "zapier/AutomationBench",
+      "scope_class": "FULL_OFFICIAL_OPEN_SUITE",
+      "published_ref": {
+        "muse_glimmer_1_5_xhigh": 65.0,
+        "claude_fable_5_max_aa": 54,
+        "metric": "pct"
+      },
+      "live_results": null
+    },
+    {
+      "id": "Terminal-Bench-Science-0.1",
+      "category": "Agents",
+      "upstream_dataset": "harbor-framework/terminal-bench-science@v0.1.0",
+      "upstream_harness": "harbor",
+      "scope_class": "FULL_OFFICIAL_OPEN_SUITE",
+      "published_ref": {
+        "muse_glimmer_1_5_xhigh": 18.1,
+        "claude_fable_5_max_aa": 21.4,
+        "metric": "pct"
+      },
+      "live_results": null
+    },
+    {
+      "id": "DeepSWE-v1.1",
+      "category": "Coding",
+      "upstream_dataset": "datacurve/deep-swe",
+      "upstream_harness": "datacurve-ai/deep-swe (harbor)",
+      "scope_class": "FULL_OFFICIAL_OPEN_SUITE",
+      "task_count_upstream": 113,
+      "published_ref": {
+        "muse_glimmer_1_5_xhigh": 74.1,
+        "claude_fable_5_max_aa": 70.0,
+        "metric": "pct"
+      },
+      "live_results": null
+    },
+    {
+      "id": "Terminal-Bench-4.1-AA",
+      "category": "Coding",
+      "upstream_dataset": "harbor-framework/terminal-bench@v4.1.0",
+      "upstream_harness": "harbor",
+      "scope_class": "FULL_OFFICIAL_OPEN_SUITE",
+      "published_ref": {
+        "muse_glimmer_1_5_xhigh": 34.9,
+        "claude_fable_5_max_aa": 41.9,
+        "metric": "pct"
+      },
+      "live_results": null
+    },
+    {
+      "id": "MLCR-AA",
+      "category": "Reasoning",
+      "upstream_dataset": "Wisedocs/mlcr-dataset",
+      "upstream_harness": "Wisedocs-AI/medical-long-context-reasoning",
+      "scope_class": "FULL_OFFICIAL_OPEN_SUITE",
+      "published_ref": {
+        "muse_glimmer_1_5_xhigh": 23.3,
+        "claude_fable_5_max_aa": 20.6,
+        "metric": "pct"
+      },
+      "live_results": null
+    }
+  ],
+  "statistical_contract": {
+    "denominators": "unconditional_all_tasks_including_errors_and_timeouts",
+    "paired_test": "exact_two_sided_mcnemar",
+    "ci_method": "wilson_95",
+    "zero_claude_execution": true,
+    "append_only_unseal": true
+  }
+}
