@@ -1,5 +1,5 @@
 {
-  "schema_version": "atlas-omnitron-prealpha-thread-beatmatch/v3",
+  "schema_version": "atlas-omnitron-prealpha-thread-beatmatch/v4",
   "repository": "Atlas3DSS/atlas-frontier-7bench-blind",
   "harness_label": "Omnitron Pre-Alpha (Pre-Retraining Unified Arch @ 14:00 PST)",
   "created_utc": "2026-12-19T21:34:00Z",
@@ -15,22 +15,33 @@
     {
       "id": "muse_glimmer_1_5_30b",
       "repo": "meta-models/Muse-Glimmer-1.5-30B",
-      "modality": "VLM"
+      "modality": "VLM",
+      "scale_tier": "MIDDLE_30B_DENSE_VLM"
     },
     {
       "id": "inkling_2_mini",
       "repo": "local_inkling_2_mini",
-      "modality": "check_on_freeze"
+      "modality": "check_on_freeze",
+      "scale_tier": "SMALL_CLASS"
     },
     {
       "id": "qwen_3_8_27b",
       "repo": "Qwen3.8-27B",
-      "modality": "check_on_freeze"
+      "modality": "check_on_freeze",
+      "scale_tier": "MIDDLE_27B_HYBRID"
     },
     {
       "id": "qwen4_35b_a3b",
       "repo": "Qwen/Qwen4-35B-A3B",
-      "modality": "check_on_freeze"
+      "modality": "check_on_freeze",
+      "scale_tier": "MIDDLE_35B_MOE"
+    },
+    {
+      "id": "amazon_ergo_1t",
+      "repo": "Amazon-Ergo-1T (Vast burst + single-node NVMe/cleaved tier probe)",
+      "scale_tier": "BIG_1T_CLASS",
+      "modality": "check_on_freeze",
+      "note": "Absent from Beat-1 18-bench table and marked unsupported on all single-GPU tiers in Beat-2 chart (only 8x H200 / 8x B300); tested Stock vs Omnitron Pre-Alpha paired with #7880."
     }
   ],
   "benchmarks": [
@@ -324,7 +335,7 @@
     }
   ],
   "statistical_contract": {
-    "design": "paired_2x4_factorial_stock_vs_omnitron_pre_alpha",
+    "design": "paired_2x5_factorial_small_middle_big_stock_vs_omnitron_pre_alpha",
     "denominators": "unconditional_all_tasks_including_errors_and_timeouts",
     "paired_test": "exact_two_sided_mcnemar",
     "ci_method": "wilson_95",
