@@ -1,5 +1,5 @@
 {
-  "schema_version": "atlas-omnitron-prealpha-17bench-prereg/v2",
+  "schema_version": "atlas-omnitron-prealpha-thread-beatmatch/v3",
   "repository": "Atlas3DSS/atlas-frontier-7bench-blind",
   "harness_label": "Omnitron Pre-Alpha (Pre-Retraining Unified Arch @ 14:00 PST)",
   "created_utc": "2026-12-19T21:34:00Z",
@@ -305,6 +305,22 @@
         "fable5_ref": "20.6"
       },
       "live_paired_results": null
+    },
+    {
+      "category": "Security & Privacy",
+      "id": "Siren AgentDojo (attack \u2193 / benign \u2191)",
+      "upstream": "ethz-spylab/agentdojo (Siren prompt-injection security suite)",
+      "scope_class": "FULL_OFFICIAL_OPEN_SUITE",
+      "prereg_bet": "STRONG_UP",
+      "published_ref": {
+        "muse15": "1.3 / 95.9",
+        "muse10": "32.2 / 96.9",
+        "inkling2": "5.0 / 92.4",
+        "qwen38_27b": "4.6 / 96.8",
+        "qwen4_35b": "6.5 / 95.6",
+        "fable5_ref": "\u2014"
+      },
+      "live_paired_results": null
     }
   ],
   "statistical_contract": {
@@ -314,5 +330,32 @@
     "ci_method": "wilson_95",
     "zero_claude_execution": true,
     "append_only_unseal": true
+  },
+  "thread_reference": {
+    "source_handle": "@alexandr_wang",
+    "root_url": "https://x.com/alexandr_wang/status/2134033542409601057",
+    "beat_ids": [
+      "2134033542409601057",
+      "2134033545391681651",
+      "2134033548860620803"
+    ],
+    "beat_for_beat_targets": {
+      "beat_1_capability_matrix": "18-benchmark x 4-model paired Stock vs Omnitron Pre-Alpha (zero weight retraining; full eyes/ears/mouth subspace bridges + tools explicitly declared)",
+      "beat_2a_pareto_tokens": "Score vs Total Output Tokens Used Pareto frontier (proving lift is not hidden behind 10x token spam)",
+      "beat_2b_memory_and_context": "24GB/32GB/96GB single-GPU 4-bit deployment matrix + 1M+ context VRAM vs NVMe-tiered persistence (separating pure-VRAM vs NVMe-backed rows explicitly)",
+      "beat_3_local_runtime_h2h": "atlas-ingine vs muse-inference (+ DFlash-2) side-by-side tok/s, tok/s/W, peak VRAM, and 3-line local CLI startup"
+    }
+  },
+  "omnitron_pre_alpha_stack_disclosed": {
+    "weight_retraining": false,
+    "base_weights_frozen_sha256": true,
+    "allowed_non_weight_subspaces_and_bridges": [
+      "Eyes: closed-form visual/multimodal bridges + deterministic Python crop/zoom inspection",
+      "Ears: speaker-centered acoustic/prosody rigid O(d) bridges",
+      "Mouth: Verified Ledger structured tool-call outbox + commit-or-keep host gating",
+      "Memory & Routing: Hybrid INGSTAT1 quantized KV+GDN state beaming + Structured PVS cold NVMe routing + Thermal-KV",
+      "Hardware Compression: G1 tile-aligned MLP/MoE socket cleaving (0-ULP verified)",
+      "Outer Audit: abstain-by-default verification + blind external verifier (author != auditor)"
+    ]
   }
 }

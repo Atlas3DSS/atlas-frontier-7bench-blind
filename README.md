@@ -5,7 +5,7 @@
 # Omnitron Pre-Alpha — 17-Benchmark × 4-Model Blind Paired Matrix (`Pre-Retraining`)
 
 ```text
-STATUS: PRE_REGISTERED_BEFORE_EXECUTION (v2 — EXPANDED TO FULL 17-BENCH × 4-MODEL FACTORIAL)
+STATUS: PRE_REGISTERED_BEFORE_EXECUTION (v3 — BEAT-FOR-BEAT THREAD MATCH: 18 BENCHES × 4 MODELS + PARETO + 32GB/1M+ + LOCAL RUNTIME H2H)
 HARNESS_LABEL: Omnitron Pre-Alpha (Frozen 14:00 PST Architecture — ZERO Retraining)
 RUNS_EXECUTED: 0
 BLIND_BITS_OPENED: 0
@@ -59,6 +59,16 @@ This repository is externally timestamped on GitHub **before a single benchmark 
 | **Reasoning** | **HLE Diamond-AA** | `cais/hle (gated=auto)` | `EGO_POP_WATCH` | `24.7` | `15.2` | `15.3` | `11.1` | `—` | `PENDING` | `PENDING` | `PENDING` | `PENDING` |
 | **Reasoning** | **AA-Omniscience v1.1** | `ArtificialAnalysis/AA-Omniscience-Public-v1.1` | `STRONG_UP` | `-5.9` | `-9.0` | `-6.0` | `2.0` | `—` | `PENDING` | `PENDING` | `PENDING` | `PENDING` |
 | **Reasoning** | **MLCR-AA** | `Wisedocs-AI/medical-long-context-reasoning + Wisedocs/mlcr-dataset` | `STRONG_UP` | `23.3` | `—` | `22.8` | `5.6` | `20.6` | `PENDING` | `PENDING` | `PENDING` | `PENDING` |
+| **Security** | **Siren AgentDojo (`attack ↓ / benign ↑`)** | `ethz-spylab/agentdojo` | `STRONG_UP` | `1.3 / 95.9` | `5.0 / 92.4` | `4.6 / 96.8` | `6.5 / 95.6` | `—` | `PENDING` | `PENDING` | `PENDING` | `PENDING` |
+
+
+## Beat-for-Beat Stretch Test (`@alexandr_wang` Launch Thread `2134033542409601057`)
+
+We match every single beat of Meta's 3-tweet Muse Glimmer 1.5 release thread head-to-head on frozen unmodified open weights (**zero retraining**), explicitly disclosing every non-weight subspace, bridge, and tool in `Omnitron Pre-Alpha`:
+
+1. **Beat 1 (`2134033542409601057`) — 18-Benchmark × 4-Model Paired Matrix (`Stock` vs. `Omnitron Pre-Alpha`):** Includes our full frozen-trunk **Eyes** (closed-form multimodal bridges + deterministic Python crop/zoom), **Ears** (speaker-centered acoustic/prosody bridges), **Mouth** (Verified Ledger commit-or-keep tool outbox), **Memory/Routing** (Hybrid `INGSTAT1` + Structured PVS), and **G1 Socket Cleaving** — with zero weight retraining and full component disclosure per run.
+2. **Beat 2 (`2134033545391681651`) — Score vs. Output Tokens Pareto Frontier + Single-GPU `24/32/96 GB` & `1M+` Context Matrix:** Every score is plotted directly against **Total Output Tokens Used** and **Metered GPU Joules** (so brute-force retry spam cannot hide behind accuracy), alongside a `24 GB / 32 GB / 96 GB` single-GPU deployment table separating **pure-VRAM** from **NVMe-tiered persistence** (`Thermal-KV` / `INGSTAT1`) explicitly.
+3. **Beat 3 (`2134033548860620803`) — Local Runtime Head-to-Head (`atlas-ingine` vs. `muse-inference` + `DFlash-2`):** Same-GPU scored-window `tok/s`, `tok/s/W`, peak VRAM MiB, and reproducible 3-line local CLI startup.
 
 ## Hard Anti-Cheating & Statistical Rules
 

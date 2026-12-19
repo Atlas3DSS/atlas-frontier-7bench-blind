@@ -33,8 +33,8 @@ def main() -> int:
         errors.append("certifies_zero_unknowns must be false")
     if prereg.get("no_claude_axiom0_block") is not True:
         errors.append("no_claude_axiom0_block must be true")
-    if len(prereg.get("benchmarks", [])) != 17:
-        errors.append("must list all 17 benchmarks")
+    if len(prereg.get("benchmarks", [])) != 18:
+        errors.append("must list all 18 benchmarks")
     if "ATLAS AXIOM-0 LICENSE FORK — NO CLAUDE / NO ANTHROPIC CLAUSE" not in (ROOT / "LICENSE").read_text(encoding="utf-8"):
         errors.append("LICENSE missing Axiom-0 NO CLAUDE clause")
     if "<!-- ATLAS-AXIOM0-NO-CLAUDE-BLOCK -->" not in (ROOT / "README.md").read_text(encoding="utf-8"):
