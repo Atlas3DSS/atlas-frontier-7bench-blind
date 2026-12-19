@@ -1,7 +1,8 @@
 {
-  "schema_version": "atlas-frontier-7bench-prereg/v1",
+  "schema_version": "atlas-omnitron-prealpha-17bench-prereg/v2",
   "repository": "Atlas3DSS/atlas-frontier-7bench-blind",
-  "created_utc": "2026-12-19T21:30:00Z",
+  "harness_label": "Omnitron Pre-Alpha (Pre-Retraining Unified Arch @ 14:00 PST)",
+  "created_utc": "2026-12-19T21:34:00Z",
   "freeze_gate_local": "2026-12-19 14:00 PST",
   "status": "PRE_REGISTERED_BEFORE_EXECUTION",
   "runs_executed": 0,
@@ -10,130 +11,304 @@
   "certifies_zero_unknowns": false,
   "author_not_auditor": true,
   "no_claude_axiom0_block": true,
-  "arms": [
+  "models_paired_stock_vs_omnitron": [
     {
-      "id": "ARM_A_MUSE_GLIMMER_1_5_30B",
-      "role": "live_open_weight_external_baseline",
-      "model_repo": "meta-models/Muse-Glimmer-1.5-30B",
-      "atlas_overlay": false,
-      "retraining": false
+      "id": "muse_glimmer_1_5_30b",
+      "repo": "meta-models/Muse-Glimmer-1.5-30B",
+      "modality": "VLM"
     },
     {
-      "id": "ARM_B_RAW_BASE_TRUNK",
-      "role": "live_unmodified_base_control",
-      "atlas_overlay": false,
-      "retraining": false,
-      "note": "Exact unmodified base weights frozen at 14:00 PST boundary (same trunk as Arm C)."
+      "id": "inkling_2_mini",
+      "repo": "local_inkling_2_mini",
+      "modality": "check_on_freeze"
     },
     {
-      "id": "ARM_C_ATLAS_PRE_RETRAIN_FULL_ARCH",
-      "role": "live_treatment_unified_architecture",
-      "atlas_overlay": true,
-      "retraining": false,
-      "components": [
-        "atlas-ingine deterministic serving",
-        "host-enforced Verified Ledger commit-or-keep gating",
-        "Hybrid INGSTAT1 quantized KV + early GDN state beaming",
-        "Structured PVS cold-archive index routing",
-        "blind outer deterministic verifier (author != auditor)"
-      ]
+      "id": "qwen_3_8_27b",
+      "repo": "Qwen3.8-27B",
+      "modality": "check_on_freeze"
+    },
+    {
+      "id": "qwen4_35b_a3b",
+      "repo": "Qwen/Qwen4-35B-A3B",
+      "modality": "check_on_freeze"
     }
   ],
   "benchmarks": [
     {
-      "id": "AA-Briefcase-v1.1",
       "category": "Agents",
-      "upstream_dataset": "ArtificialAnalysis/AA-Briefcase-Lite",
-      "upstream_harness": "ArtificialAnalysis/Stirrup",
+      "id": "AA-Briefcase v1.1",
+      "upstream": "ArtificialAnalysis/AA-Briefcase-Lite + ArtificialAnalysis/Stirrup",
       "scope_class": "OFFICIAL_PUBLIC_SUBSET_OF_CLOSED_AA_ELO",
+      "prereg_bet": "UP",
       "published_ref": {
-        "muse_glimmer_1_5_xhigh": 1547,
-        "claude_fable_5_max_aa": 1532,
-        "metric": "Elo"
+        "muse15": "1,547",
+        "muse10": "480",
+        "inkling2": "1,263",
+        "qwen38_27b": "1,391",
+        "qwen4_35b": "1,485",
+        "fable5_ref": "1,532"
       },
-      "live_results": null
+      "live_paired_results": null
     },
     {
+      "category": "Agents",
       "id": "GDP.pdf-AA",
-      "category": "Agents",
-      "upstream_dataset": "sleepyheeler/GDP.pdf",
-      "upstream_harness": "open_pdf_qa_eval",
-      "scope_class": "PUBLIC_HELD_OUT_TEST_SPLIT_NOT_FOR_TRAINING",
+      "upstream": "sleepyheeler/GDP.pdf (CC-BY-4.0 held-out test split, not-for-training)",
+      "scope_class": "PUBLIC_HELD_OUT_TEST_SPLIT",
+      "prereg_bet": "UP",
       "published_ref": {
-        "muse_glimmer_1_5_xhigh": 26.8,
-        "claude_fable_5_max_aa": 24,
-        "metric": "pct"
+        "muse15": "26.8",
+        "muse10": "10.0",
+        "inkling2": "16.8",
+        "qwen38_27b": "16.4",
+        "qwen4_35b": "15.6",
+        "fable5_ref": "24"
       },
-      "live_results": null
+      "live_paired_results": null
     },
     {
+      "category": "Agents",
       "id": "AutomationBench-AA",
+      "upstream": "zapier/AutomationBench (arXiv:2604.18934)",
+      "scope_class": "FULL_OFFICIAL_OPEN_SUITE",
+      "prereg_bet": "UP",
+      "published_ref": {
+        "muse15": "65.0",
+        "muse10": "6.8",
+        "inkling2": "41.8",
+        "qwen38_27b": "48.2",
+        "qwen4_35b": "57.9",
+        "fable5_ref": "54"
+      },
+      "live_paired_results": null
+    },
+    {
       "category": "Agents",
-      "upstream_dataset": "zapier/AutomationBench",
-      "upstream_harness": "zapier/AutomationBench",
+      "id": "Terminal-Bench-Science 0.1-AA",
+      "upstream": "harbor-framework/terminal-bench-science@v0.1.0 (Harbor + Docker)",
       "scope_class": "FULL_OFFICIAL_OPEN_SUITE",
+      "prereg_bet": "UP",
       "published_ref": {
-        "muse_glimmer_1_5_xhigh": 65.0,
-        "claude_fable_5_max_aa": 54,
-        "metric": "pct"
+        "muse15": "18.1",
+        "muse10": "0.0",
+        "inkling2": "1.4",
+        "qwen38_27b": "0.5",
+        "qwen4_35b": "5.2",
+        "fable5_ref": "21.4"
       },
-      "live_results": null
+      "live_paired_results": null
     },
     {
-      "id": "Terminal-Bench-Science-0.1",
       "category": "Agents",
-      "upstream_dataset": "harbor-framework/terminal-bench-science@v0.1.0",
-      "upstream_harness": "harbor",
+      "id": "Agents' Last Exam (ALE v1.1)",
+      "upstream": "agents-last-exam/agents-last-exam",
       "scope_class": "FULL_OFFICIAL_OPEN_SUITE",
+      "prereg_bet": "UP",
       "published_ref": {
-        "muse_glimmer_1_5_xhigh": 18.1,
-        "claude_fable_5_max_aa": 21.4,
-        "metric": "pct"
+        "muse15": "39.7",
+        "muse10": "13.2",
+        "inkling2": "20.7",
+        "qwen38_27b": "24.8",
+        "qwen4_35b": "28.9",
+        "fable5_ref": "\u2014"
       },
-      "live_results": null
+      "live_paired_results": null
     },
     {
-      "id": "DeepSWE-v1.1",
       "category": "Coding",
-      "upstream_dataset": "datacurve/deep-swe",
-      "upstream_harness": "datacurve-ai/deep-swe (harbor)",
+      "id": "DeepSWE v1.1",
+      "upstream": "datacurve-ai/deep-swe + datacurve/deep-swe (113 tasks, Harbor + Docker)",
       "scope_class": "FULL_OFFICIAL_OPEN_SUITE",
-      "task_count_upstream": 113,
+      "prereg_bet": "UP",
       "published_ref": {
-        "muse_glimmer_1_5_xhigh": 74.1,
-        "claude_fable_5_max_aa": 70.0,
-        "metric": "pct"
+        "muse15": "74.1",
+        "muse10": "4.4",
+        "inkling2": "48.2",
+        "qwen38_27b": "49.1",
+        "qwen4_35b": "63.0",
+        "fable5_ref": "70.0"
       },
-      "live_results": null
+      "live_paired_results": null
     },
     {
-      "id": "Terminal-Bench-4.1-AA",
       "category": "Coding",
-      "upstream_dataset": "harbor-framework/terminal-bench@v4.1.0",
-      "upstream_harness": "harbor",
-      "scope_class": "FULL_OFFICIAL_OPEN_SUITE",
+      "id": "FrontierCode-AA 2.0",
+      "upstream": "yangning10000/FrontierCode2.0 (verify provenance vs AA private split)",
+      "scope_class": "PUBLIC_DATASET_PROVENANCE_VERIFIED_ON_RUN",
+      "prereg_bet": "EGO_POP_WATCH",
       "published_ref": {
-        "muse_glimmer_1_5_xhigh": 34.9,
-        "claude_fable_5_max_aa": 41.9,
-        "metric": "pct"
+        "muse15": "26.2",
+        "muse10": "1.3",
+        "inkling2": "15.1",
+        "qwen38_27b": "14.9",
+        "qwen4_35b": "16.1",
+        "fable5_ref": "\u2014"
       },
-      "live_results": null
+      "live_paired_results": null
     },
     {
-      "id": "MLCR-AA",
+      "category": "Coding",
+      "id": "Terminal-Bench 4.1-AA",
+      "upstream": "harbor-framework/terminal-bench@v4.1.0 (Harbor + Docker)",
+      "scope_class": "FULL_OFFICIAL_OPEN_SUITE",
+      "prereg_bet": "UP",
+      "published_ref": {
+        "muse15": "34.9",
+        "muse10": "0.5",
+        "inkling2": "5.6",
+        "qwen38_27b": "5.6",
+        "qwen4_35b": "21.2",
+        "fable5_ref": "41.9"
+      },
+      "live_paired_results": null
+    },
+    {
+      "category": "Multimodal",
+      "id": "OSWorld v2.1",
+      "upstream": "xlang-ai/OSWorld (Docker/VM sandbox)",
+      "scope_class": "FULL_OFFICIAL_OPEN_SUITE_VLM_ONLY",
+      "prereg_bet": "EGO_POP_WATCH",
+      "published_ref": {
+        "muse15": "32.1",
+        "muse10": "1.9",
+        "inkling2": "10.0",
+        "qwen38_27b": "22.4",
+        "qwen4_35b": "17.2",
+        "fable5_ref": "\u2014"
+      },
+      "live_paired_results": null
+    },
+    {
+      "category": "Multimodal",
+      "id": "ScreenSpot Pro (orig / +Python)",
+      "upstream": "TIGER-Lab/ScreenSpot-Pro (gated=False)",
+      "scope_class": "FULL_OFFICIAL_OPEN_SUITE_VLM_ONLY",
+      "prereg_bet": "EGO_POP_WATCH",
+      "published_ref": {
+        "muse15": "72.6 / 83.9",
+        "muse10": "60.4 / 53.7",
+        "inkling2": "76.5 / 87.7",
+        "qwen38_27b": "60.2 / 43.3",
+        "qwen4_35b": "70.0 / 71.4",
+        "fable5_ref": "\u2014"
+      },
+      "live_paired_results": null
+    },
+    {
+      "category": "Multimodal",
+      "id": "Chartography (orig / +Python)",
+      "upstream": "surgeai/Chartography-v1.1",
+      "scope_class": "OFFICIAL_OPEN_SUITE_VLM_ONLY",
+      "prereg_bet": "EGO_POP_WATCH",
+      "published_ref": {
+        "muse15": "29.8 / 78.0",
+        "muse10": "13.0 / 13.5",
+        "inkling2": "22.1 / 72.5",
+        "qwen38_27b": "14.5 / 51.2",
+        "qwen4_35b": "20.5 / 67.7",
+        "fable5_ref": "\u2014"
+      },
+      "live_paired_results": null
+    },
+    {
+      "category": "Multimodal",
+      "id": "VideoMME v2",
+      "upstream": "lmms-eval/Video-MME",
+      "scope_class": "FULL_OFFICIAL_OPEN_SUITE_VLM_ONLY",
+      "prereg_bet": "EGO_POP_WATCH",
+      "published_ref": {
+        "muse15": "66.0",
+        "muse10": "52.3",
+        "inkling2": "56.6",
+        "qwen38_27b": "61.1",
+        "qwen4_35b": "62.8",
+        "fable5_ref": "\u2014"
+      },
+      "live_paired_results": null
+    },
+    {
+      "category": "Multilingual",
+      "id": "Omnilingual GAIA (en / non-en)",
+      "upstream": "facebook/omnilingual-gaia2",
+      "scope_class": "FULL_OFFICIAL_OPEN_SUITE",
+      "prereg_bet": "EGO_POP_WATCH",
+      "published_ref": {
+        "muse15": "84.0 / 73.0",
+        "muse10": "73.2 / 62.4",
+        "inkling2": "72.2 / 59.0",
+        "qwen38_27b": "72.2 / 61.3",
+        "qwen4_35b": "78.3 / 63.9",
+        "fable5_ref": "\u2014"
+      },
+      "live_paired_results": null
+    },
+    {
+      "category": "Multilingual",
+      "id": "Multiloko w/ search (avg EM / gap EM \u2193)",
+      "upstream": "facebook/multiloko",
+      "scope_class": "FULL_OFFICIAL_OPEN_SUITE",
+      "prereg_bet": "EGO_POP_WATCH",
+      "published_ref": {
+        "muse15": "74.9 / 46.4",
+        "muse10": "58.9 / 72.4",
+        "inkling2": "73.1 / 49.2",
+        "qwen38_27b": "60.7 / 68.8",
+        "qwen4_35b": "46.3 / 66.0",
+        "fable5_ref": "\u2014"
+      },
+      "live_paired_results": null
+    },
+    {
       "category": "Reasoning",
-      "upstream_dataset": "Wisedocs/mlcr-dataset",
-      "upstream_harness": "Wisedocs-AI/medical-long-context-reasoning",
+      "id": "HLE Diamond-AA",
+      "upstream": "cais/hle (gated=auto)",
       "scope_class": "FULL_OFFICIAL_OPEN_SUITE",
+      "prereg_bet": "EGO_POP_WATCH",
       "published_ref": {
-        "muse_glimmer_1_5_xhigh": 23.3,
-        "claude_fable_5_max_aa": 20.6,
-        "metric": "pct"
+        "muse15": "24.7",
+        "muse10": "9.1",
+        "inkling2": "15.2",
+        "qwen38_27b": "15.3",
+        "qwen4_35b": "11.1",
+        "fable5_ref": "\u2014"
       },
-      "live_results": null
+      "live_paired_results": null
+    },
+    {
+      "category": "Reasoning",
+      "id": "AA-Omniscience v1.1",
+      "upstream": "ArtificialAnalysis/AA-Omniscience-Public-v1.1",
+      "scope_class": "OFFICIAL_PUBLIC_SUITE",
+      "prereg_bet": "STRONG_UP",
+      "published_ref": {
+        "muse15": "-5.9",
+        "muse10": "-32.0",
+        "inkling2": "-9.0",
+        "qwen38_27b": "-6.0",
+        "qwen4_35b": "2.0",
+        "fable5_ref": "\u2014"
+      },
+      "live_paired_results": null
+    },
+    {
+      "category": "Reasoning",
+      "id": "MLCR-AA",
+      "upstream": "Wisedocs-AI/medical-long-context-reasoning + Wisedocs/mlcr-dataset",
+      "scope_class": "FULL_OFFICIAL_OPEN_SUITE",
+      "prereg_bet": "STRONG_UP",
+      "published_ref": {
+        "muse15": "23.3",
+        "muse10": "\u2014",
+        "inkling2": "\u2014",
+        "qwen38_27b": "22.8",
+        "qwen4_35b": "5.6",
+        "fable5_ref": "20.6"
+      },
+      "live_paired_results": null
     }
   ],
   "statistical_contract": {
+    "design": "paired_2x4_factorial_stock_vs_omnitron_pre_alpha",
     "denominators": "unconditional_all_tasks_including_errors_and_timeouts",
     "paired_test": "exact_two_sided_mcnemar",
     "ci_method": "wilson_95",
